@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Alignment Seminar - Sharvin B. Jadhav</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/night.min.css" id="theme">
+    <style>
+        .reveal h1, .reveal h2, .reveal h3 { text-transform: none; text-shadow: none; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .reveal h2 { color: #42affa; font-size: 1.6em; margin-bottom: 30px;}
+        .reveal ul { font-size: 0.8em; line-height: 1.6; display: block; text-align: left;}
+        .reveal li { margin-bottom: 15px; }
+        .reveal .title-slide p { font-size: 0.8em; color: #ccc; }
+        .highlight { color: #ffeb3b; font-weight: bold; }
+        
+        /* Custom Table Styling */
+        .reveal table { font-size: 0.65em; width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .reveal th { background-color: #42affa; color: #111; padding: 10px; border: 1px solid #555; text-align: center; }
+        .reveal td { padding: 10px; border: 1px solid #555; text-align: left; }
+        
+        /* Custom Flowchart Styling */
+        .flow-container { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; font-size: 0.65em; font-weight: bold; }
+        .flow-box { background: rgba(66, 175, 250, 0.1); border: 2px solid #42affa; border-radius: 8px; padding: 20px; width: 25%; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .flow-arrow { color: #ffeb3b; font-size: 2em; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <section class="title-slide" data-background-image="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1920&auto=format&fit=crop" data-background-opacity="0.15">
+                <h2>AI Alignment Failure Cured by Human Feedback Systems</h2>
+                <p><strong>T.Y. B.Tech. CSE Seminar Presentation (Semester-VI)</strong></p>
+                <hr style="width: 50%; border-color: #42affa;">
+                <p><strong>Presenter:</strong> Sharvin Bhupesh Jadhav</p>
+                <p>Roll No: 04 | PRN: 1032233705 | Panel: F</p>
+                <p><em>MIT-World Peace University (MIT-WPU)</em></p>
+                <p style="margin-top: 10px;"><strong>Guide:</strong> Dr. Prashant Lahane</p>
+            </section>
+
+            <section>
+                <h2>Introduction & Context</h2>
+                <ul>
+                    <li class="fragment fade-up"><strong>The Rise of Autonomous AI:</strong> Systems are increasingly deployed in high-impact, real-world applications (healthcare, finance).</li>
+                    <li class="fragment fade-up"><strong>The Core Question:</strong> As AI grows more capable, how do we ensure its behavior remains aligned with human intent?</li>
+                    <li class="fragment fade-up"><strong>The Stakes:</strong> Misaligned AI systems exhibit unsafe or unpredictable behaviors, making robust alignment techniques essential.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Problem: AI Alignment Failure</h2>
+                <p style="font-size: 0.7em; text-align: left;"><em>Definition: Occurs when an AI's optimized objectives diverge from actual human goals.</em></p>
+                <ul>
+                    <li class="fragment highlight-blue"><strong>Reward Misspecification (Reward Hacking):</strong> The AI finds a mathematical loophole to maximize reward without fulfilling the task.</li>
+                    <li class="fragment highlight-blue"><strong>Algorithmic Bias:</strong> The AI inherits and amplifies undesirable traits from its training data.</li>
+                    <li class="fragment highlight-blue"><strong>Distributional Shift:</strong> The AI behaves unpredictably in real-world environments differing from its training data.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Existing Solutions & Limitations</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Mechanism</th>
+                            <th>Core Limitation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="fragment">
+                            <td><strong>Standard RL</strong></td>
+                            <td>Optimizes for hard-coded mathematical reward functions.</td>
+                            <td>Highly susceptible to reward hacking; lacks human nuance.</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td><strong>AI Debate</strong></td>
+                            <td>Two AI agents debate a topic to help a human judge decide.</td>
+                            <td>Computationally expensive; relies on human capacity to follow AI logic.</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td><strong>Constitutional AI</strong></td>
+                            <td>AI self-critiques based on a rigid rulebook (constitution).</td>
+                            <td>Rules struggle to adapt to highly subjective or contextual scenarios.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>The Primary Solution: RLHF</h2>
+                <p style="font-size: 0.7em; text-align: left;">Reinforcement Learning from Human Feedback integrates preferences directly into the training loop.</p>
+                
+                <div class="flow-container fragment fade-in">
+                    <div class="flow-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3242/3242257.png" alt="Human" style="width: 50px; filter: invert(1);"><br>
+                        <strong>1. Human Evaluation</strong><br>
+                        <span style="font-size: 0.8em; font-weight: normal;">Annotators rank AI outputs</span>
+                    </div>
+                    <div class="flow-arrow">&#10140;</div>
+                    <div class="flow-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2103/2103130.png" alt="Model" style="width: 50px; filter: invert(1);"><br>
+                        <strong>2. Reward Modeling</strong><br>
+                        <span style="font-size: 0.8em; font-weight: normal;">Train model to predict preferences</span>
+                    </div>
+                    <div class="flow-arrow">&#10140;</div>
+                    <div class="flow-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1933/1933155.png" alt="Optimize" style="width: 50px; filter: invert(1);"><br>
+                        <strong>3. Policy Optimization</strong><br>
+                        <span style="font-size: 0.8em; font-weight: normal;">Fine-tune via PPO algorithm</span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>The Challenge with RLHF</h2>
+                <div style="display: flex; gap: 20px; justify-content: center; margin-top: 30px;">
+                    <div class="fragment fade-right" style="background: #222; padding: 20px; border-radius: 10px; width: 45%; text-align: left;">
+                        <h3 style="color: #ff5252; font-size: 1.2em;">1. Scalability</h3>
+                        <p style="font-size: 0.7em;">Relying entirely on human annotators for continuous feedback is slow, expensive, and creates a training bottleneck.</p>
+                    </div>
+                    <div class="fragment fade-left" style="background: #222; padding: 20px; border-radius: 10px; width: 45%; text-align: left;">
+                        <h3 style="color: #ff5252; font-size: 1.2em;">2. Feedback Bias</h3>
+                        <p style="font-size: 0.7em;">Human evaluators have their own subjective biases, which can be accidentally baked into the Reward Model.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Proposed Solution: Hybrid Alignment</h2>
+                <p style="font-size: 0.8em; text-align: left; border-left: 4px solid #42affa; padding-left: 15px;">Combine AI self-correction (RLAIF) with Active Learning.</p>
+                <ul>
+                    <li class="fragment"><strong>AI Feedback for Scale:</strong> Use Constitutional AI for baseline alignment (e.g., toxicity filters) to drastically reduce human workload.</li>
+                    <li class="fragment"><strong>Active Learning:</strong> Route ONLY "high-uncertainty" or complex edge cases to human evaluators.</li>
+                    <li class="fragment" style="color: #42affa;"><strong>Result:</strong> Solves scalability while maintaining human-level alignment on critical issues.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Conclusion</h2>
+                <ul>
+                    <li>AI Alignment is a <strong>critical engineering requirement</strong>, not just theory.</li>
+                    <li>Incorporating human judgments effectively mitigates risks like reward misspecification.</li>
+                    <li>Despite challenges in scalability, hybrid frameworks (AI + Human) remain the most robust path forward for developing safe, shared-value systems.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>References</h2>
+                <ul style="font-size: 0.6em; list-style-type: square;">
+                    <li>P. Christiano et al., "Deep Reinforcement Learning from Human Preferences," NeurIPS, 2017.</li>
+                    <li>L. Ouyang et al., "Training Language Models with Human Feedback," arXiv:2203.02155, 2022.</li>
+                    <li>A. Bai et al., "Constitutional AI: Harmlessness from AI Feedback," arXiv:2212.08073, 2022.</li>
+                    <li>S. Casper et al., "Understanding and Preventing AI Alignment Failures," arXiv:2302.10882, 2023.</li>
+                    <li>D. Hendrycks et al., "Aligning AI with Shared Human Values," arXiv:2008.02275, 2020.</li>
+                </ul>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            center: true,
+            hash: true,
+            transition: 'slide'
+        });
+    </script>
+</body>
+</html>
